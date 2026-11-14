@@ -230,9 +230,7 @@ rotate-left--animate');
         if (curLeftPos < totalWorks - 1 && curCenterPos < totalWorks - 1 && curRightPos < totalWorks - 1) {
           $left.removeClass('slider--item-left').next().addClass('slider--item-left');
           $center.removeClass('slider--item-center').next().addClass('slider--item-center');
-          $right.removeClass('slider--item-
-
-right').next().addClass('slider--item-right');
+          $right.removeClass('slider--item-right').next().addClass('slider--item-right');
         }
         else {
           if (curLeftPos === totalWorks - 1) {
@@ -257,9 +255,7 @@ right').next().addClass('slider--item-right');
         if (curLeftPos !== 0 && curCenterPos !== 0 && curRightPos !== 0) {
           $left.removeClass('slider--item-left').prev().addClass('slider--item-left');
           $center.removeClass('slider--item-center').prev().addClass('slider--item-center');
-          $right.removeClass('slider--item-
-
-right').prev().addClass('slider--item-right');
+          $right.removeClass('slider--item-right').prev().addClass('slider--item-right');
         }
         else {
           if (curLeftPos === 0) {

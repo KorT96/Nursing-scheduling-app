@@ -151,18 +151,15 @@
   const runBtn = document.getElementById("runBtn");
   if (runBtn) {
     runBtn.addEventListener("click", function () {
-      const staff = 
-
-parseInt(document.getElementById("staffCount")?.value, 10) || 0;
+      const staff = parseInt(document.getElementById("staffCount")?.value, 10) || 0;
       const gen = parseInt(document.getElementById("genCount")?.value, 10) || 0;
       const x2 = parseInt(document.getElementById("x2Count")?.value, 10) || 0;
       const x4 = parseInt(document.getElementById("x4Count")?.value, 10) || 0;
       const x6 = parseInt(document.getElementById("x6Count")?.value, 10) || 0;
       const wesx1 = parseInt(document.getElementById("wesx1")?.value, 10) || 0;
       const wesx2 = parseInt(document.getElementById("wesx2")?.value, 10) || 0;
-      const wesx4 = 
-
-parseInt(document.getElementById("wesx4")?.value, 10) || 0;
+      const wesx4 = parseInt(document.getElementById("wesx4")?.value, 10) || 0;
+      const shift = document.getElementById("shiftSelect")?.value || "Morning";
 
       if (staff <= 0) {
         alert("Please enter a valid number of staff available.");
@@ -173,12 +170,12 @@ parseInt(document.getElementById("wesx4")?.value, 10) || 0;
 
       const allocationPayload = {
         staff: staff,
+        shift: shift,
         beds: totalBeds,
         breakdown: { gen, x2, x4, x6, wesx1, wesx2, wesx4 }
       };
 
       // Store form data temporarily in the browser
-
       localStorage.setItem("allocationData", JSON.stringify(allocationPayload));
 
       // Navigate to the result page

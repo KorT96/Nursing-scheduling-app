@@ -405,10 +405,9 @@
           tr.innerHTML = `
             <td class="time-slot">${timeStr}</td>
             <td>${genCell}</td>
-            <td>${buildPairings(b.x2 || 0, 2, idx, 1)}</td>
+            <td>${buildPairings(b.x2 || 0, 4, idx, 1)}</td>
             <td>${buildPairings(b.x4 || 0, 4, idx, 2)}</td>
-
-            <td>${buildPairings(b.x6 || 0, 6, idx, 3)}</td>
+            <td>${buildPairings(b.x6 || 0, 3, idx, 3)}</td>
             <td>${buildPairings(b.wesx1 || 0, 1, idx, 4)}</td>
             <td>${buildPairings(b.wesx2 || 0, 0.5, idx, 5)}</td>
             <td>${buildPairings(b.wesx4 || 0, 0.25, idx, 6)}</td>

@@ -3,6 +3,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
+from logic import generate_schedule
+
 
 class ShiftBreakdown(BaseModel):
     gen: int
@@ -15,7 +17,7 @@ class ShiftBreakdown(BaseModel):
 
 class ShiftRequest(BaseModel):
     staff: int
-    shift: str ="Morning"
+    shift: str
     beds: int
     breakdown: ShiftBreakdown
 
@@ -47,10 +49,11 @@ async def result_page():
 @app.post("/api/allocate")
 def allocated_shift(data: ShiftRequest):
     print("Recieved shift allocation payload:", data)
+    schedule_result = generate_schedule(data)
     return{
         "status": "Success",
         "message": "Data succesfully received at the backend engine",
-        "received_data": data
+        "received_schedule": schedule_result
     }
 
 
