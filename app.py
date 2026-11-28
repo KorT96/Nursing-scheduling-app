@@ -1,11 +1,23 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from logic import generate_schedule
 
 
+app = FastAPI()
+
+# Enable CORS for frontend-backend communication
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# --- Pydantic Data Contracts ---
 class ShiftBreakdown(BaseModel):
     gen: int
     x2: int
@@ -22,16 +34,7 @@ class ShiftRequest(BaseModel):
     breakdown: ShiftBreakdown
 
 
-app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers={"*"},
-)
-
+# --- Frontend Static & HTML Routes ---
 @app.get("/", response_class=FileResponse)
 async def read_root():
     return FileResponse("index.html")
@@ -40,23 +43,27 @@ async def read_root():
 async def allocated_page():
     return FileResponse("index.html")
 
+
 app.mount("/assets", StaticFiles(directory="assets"), name="static")
 
 @app.get("/result.html", response_class=FileResponse)
 async def result_page():
     return FileResponse("result.html")
 
+
+# API Allocation & Database Persistence Route
 @app.post("/api/allocate")
 def allocated_shift(data: ShiftRequest):
-    print("Recieved shift allocation payload:", data)
+    print("Received shift allocation payload:", data)
     schedule_result = generate_schedule(data)
-    return{
+    #Return combined response back to the frontend
+    return {
         "status": "Success",
-        "message": "Data succesfully received at the backend engine",
+        "message": "Data successfully received, saved to PostgreSQL, and computed!",
+        "schedule": schedule_result["schedule"],
         "received_schedule": schedule_result
     }
 
-
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app:app", host = "127.0.0.1", port = 8000, reload = True)
+    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=True)

@@ -49,8 +49,8 @@
     }
 
     .metric-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background:#f1f5f9;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       padding: 10px 12px;
       text-align: center;
@@ -59,7 +59,7 @@
     .metric-card span {
       display: block;
       font-size: 0.7rem;
-      color: #aaa;
+      color: #475569;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -67,7 +67,7 @@
     .metric-card strong {
       display: block;
       font-size: 1.3rem;
-      color: #fff;
+      color: #0f172a;
       margin-top: 4px;
     }
 
@@ -257,7 +257,6 @@
                         <th>WES X1</th>
                         <th>WES X2</th>
                         <th>WES X4</th>
-                        <th style="color: #fbbf24;">On Break (Off Floor)</th>
                       </tr>
                     </thead>
                     <tbody id="matrixTableBody">
@@ -270,14 +269,12 @@
               </div>
             </li>
           </ul>
-
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", async function () {
+  <script> document.addEventListener("DOMContentLoaded", async function () {
       const stored = localStorage.getItem("allocationData");
       if (!stored) {
         window.location.href = "index.html";
@@ -291,40 +288,22 @@
       const b = inputData.breakdown || {};
 
       // Set Header & Metrics
-      document.getElementById("shiftBadge").textContent = isMorning 
-        ? "Morning Shift (7:00 AM – 7:00 PM)" 
+      document.getElementById("shiftBadge").textContent = isMorning
+        ? "Morning Shift (7:00 AM – 7:00 PM)"
         : "Evening Shift (7:00 PM – 7:00 AM)";
       document.getElementById("mStaff").textContent = totalStaff;
       document.getElementById("mBeds").textContent = totalBeds;
       document.getElementById("mInter").textContent = (b.gen || 0) + (b.x2 || 0) + (b.x4 || 0) + (b.x6 || 0);
       document.getElementById("mWes").textContent = (b.wesx1 || 0) + (b.wesx2 || 0) + (b.wesx4 || 0);
 
+
       const tbody = document.getElementById("matrixTableBody");
       tbody.innerHTML = "";
-
-      // 1. Try to fetch the schedule from the Python backend
-      try {
-        const response = await fetch("http://127.0.0.1:8000/api/allocate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(inputData)
-        });
-
-        if (response.ok) {
-          const apiData = await response.json();
-          renderSchedule(apiData.schedule);
-          return;
-        }
-      } catch (err) {
-        console.warn("Python backend offline at http://127.0.0.1:8000. Running client fallback mode.");
-      }
-
-      // 2. Client-side fallback mode (used until app.py is running)
-      renderClientFallback(inputData);
 
       function renderSchedule(scheduleRows) {
         scheduleRows.forEach(row => {
           const tr = document.createElement("tr");
+
           tr.innerHTML = `
             <td class="time-slot">${row.time_slot}</td>
             <td>${row.gen}</td>
@@ -334,87 +313,31 @@
             <td>${row.wesx1}</td>
             <td>${row.wesx2}</td>
             <td>${row.wesx4}</td>
-            <td>${row.breaks}</td>
           `;
           tbody.appendChild(tr);
         });
       }
 
-      function renderClientFallback(data) {
-        const hours = isMorning ? [
-          "07:00 - 08:00 AM", "08:00 - 09:00 AM", "09:00 - 10:00 AM",
-          "10:00 - 11:00 AM", "11:00 - 12:00 PM", "12:00 - 01:00 PM",
-          "01:00 - 02:00 PM", "02:00 - 03:00 PM", "03:00 - 04:00 PM",
-          "04:00 - 05:00 PM", "05:00 - 06:00 PM", "06:00 - 07:00 PM"
-        ] : [
-          "07:00 - 08:00 PM", "08:00 - 09:00 PM", "09:00 - 10:00 PM",
-          "10:00 - 11:00 PM", "11:00 - 12:00 AM", "12:00 - 01:00 AM",
-          "01:00 - 02:00 AM", "02:00 - 03:00 AM", "03:00 - 04:00 AM",
-          "04:00 - 05:00 AM", "05:00 - 06:00 AM", "06:00 - 07:00 AM"
-        ];
-
-        function getStaffId(idx, offset) {
-          return ((idx + offset) % totalStaff) + 1;
-        }
-
-        function buildPairings(count, ratio, hourIdx, offset) {
-          if (!count || count <= 0) return '<span class="empty-col">—</span>';
-          let html = '';
-          if (ratio >= 1) {
-            let pNum = 1, gIdx = 0;
-            while (pNum <= count) {
-              let pts = [];
-              for (let i = 0; i < ratio && pNum <= count; i++) {
-                pts.push(`Pt ${pNum}`);
-                pNum++;
-              }
-              const sId = getStaffId(gIdx, hourIdx + offset);
-              html += `<div class="assignment-block"><span class="patient-label">${pts.join(' & ')}</span> / <span class="staff-label">Staff ${sId}</span></div><br>`;
-              gIdx++;
-            }
-          } else {
-            const need = Math.round(1 / ratio);
-            for (let p = 1; p <= count; p++) {
-              let sArr = [];
-              for (let s = 0; s < need; s++) {
-                sArr.push(`Staff ${getStaffId((p - 1) * need + s, hourIdx + offset)}`);
-              }
-              html += `<div class="assignment-block"><span class="patient-label">Pt ${p}</span> (<span class="staff-label">${sArr.join(' & ')}</span>)</div><br>`;
-
-            }
-          }
-          return html;
-        }
-
-        hours.forEach((timeStr, idx) => {
-          // Staggered breaks across hours 3 through 9
-          let breakCell = '<span class="empty-col">—</span>';
-          if (idx >= 3 && idx <= 9 && totalStaff >= 4) {
-            const s1 = ((idx) % totalStaff) + 1;
-            const s2 = ((idx + 1) % totalStaff) + 1;
-            const bType = idx <= 6 ? "1h Meal Break" : "1h Rest Break";
-            breakCell = `<div class="assignment-block break-tag">Staff ${s1} & ${s2} (${bType})</div>`;
-          }
-
-          const gen = b.gen || 0;
-          const genCell = gen > 0 
-            ? `<div class="assignment-block"><span class="patient-label">${gen} Beds</span> / <span class="staff-label">Staff ${getStaffId(0, idx)}</span></div>`
-            : '<span class="empty-col">—</span>';
-
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td class="time-slot">${timeStr}</td>
-            <td>${genCell}</td>
-            <td>${buildPairings(b.x2 || 0, 4, idx, 1)}</td>
-            <td>${buildPairings(b.x4 || 0, 4, idx, 2)}</td>
-            <td>${buildPairings(b.x6 || 0, 3, idx, 3)}</td>
-            <td>${buildPairings(b.wesx1 || 0, 1, idx, 4)}</td>
-            <td>${buildPairings(b.wesx2 || 0, 0.5, idx, 5)}</td>
-            <td>${buildPairings(b.wesx4 || 0, 0.25, idx, 6)}</td>
-            <td>${breakCell}</td>
-          `;
-          tbody.appendChild(tr);
+      // Fetch schedule computed by Python (logic.py)
+      try {
+        const response = await fetch("/api/allocate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(inputData)
         });
+
+        if (response.ok) {
+          const apiData = await response.json();
+          const rows = apiData.schedule || (apiData.received_schedule && apiData.received_schedule.schedule);
+          if (Array.isArray(rows)) {
+            renderSchedule(rows);
+          }
+        } else {
+          tbody.innerHTML = `<tr><td colspan="9" class="empty-col">Failed to load schedule from server.</td></tr>`;
+        }
+      } catch (err) {
+        console.error("Error fetching schedule from backend:", err);
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-col">Backend offline. Start app.py and refresh.</td></tr>`;
       }
 
       // Touch scroll isolation
