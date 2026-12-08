@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,17 +9,27 @@
   <meta name="description" content="Fluid Patient-Staff Hourly Allocation Schedule">
   <meta name="author" content="Joseph Bethel">
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/styling.css">
   <style>
+    /* Topbar & Page Shell Alignment with index.html */
+    .result-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill.is-current {
+      background-color: #0f33ff;
+      color: #ffffff !important;
+    }
+
     .results-wrapper {
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 15px;
+
+      padding: 8px 0 32px;
       box-sizing: border-box;
-      max-height: 88vh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
     }
 
     .header-bar {
@@ -26,57 +37,74 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 16px;
+    }
+
+    .header-bar h2 {
+      margin: 0;
+      color: #0f172a !important;
+      text-transform: uppercase;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
     }
 
     .shift-tag {
       background: #0f33ff;
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 4px;
+      color: #ffffff !important;
+      padding: 7px 14px;
+      border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
+
       letter-spacing: 0.5px;
     }
 
+    /* 4 Metric Cards */
     .metrics-summary {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
     .metric-card {
-      background:#f1f5f9;
+      background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 12px 14px;
       text-align: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .metric-card span {
       display: block;
-      font-size: 0.7rem;
-      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569 !important;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     .metric-card strong {
+
       display: block;
-      font-size: 1.3rem;
-      color: #0f172a;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a !important;
       margin-top: 4px;
     }
 
+    /* Exact Matrix Table Styling Preserved */
     .table-container {
       width: 100%;
       overflow-x: auto;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.65);
+      border-radius: 8px;
+      background: #1e293b;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
       -webkit-overflow-scrolling: touch;
     }
 
@@ -86,17 +114,19 @@
       border-spacing: 0;
       text-align: left;
       font-size: 0.8rem;
-      color: #eee;
+      color: #eeeeee;
       min-width: 1150px;
     }
 
     .matrix-table th {
-      background: #1e293b;
-      color: #fff;
+      background: #0f172a;
+
+      color: #ffffff !important;
       font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 10px 12px;
+      padding: 12px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       white-space: nowrap;
       position: sticky;
@@ -106,20 +136,23 @@
 
     .matrix-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       vertical-align: middle;
+      background: #334155;
+      color: #f1f5f9;
     }
 
-    .matrix-table tr:hover {
-      background: rgba(255, 255, 255, 0.04);
+    .matrix-table tbody tr:hover td {
+      background: #3b4b63;
     }
 
     .time-slot {
       position: sticky;
       left: 0;
-      background: #0f172a;
+      background: #1e293b !important;
       font-weight: 700;
-      color: #38bdf8;
+
+      color: #38bdf8 !important;
       white-space: nowrap;
       z-index: 5;
       border-right: 1px solid rgba(255, 255, 255, 0.15);
@@ -129,152 +162,164 @@
       position: sticky;
       left: 0;
       z-index: 20;
-      background: #0f172a;
+      background: #0f172a !important;
       border-right: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .assignment-block {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 4px;
-      padding: 4px 7px;
+      padding: 4px 8px;
       margin: 2px 0;
       font-size: 0.76rem;
       line-height: 1.3;
       white-space: nowrap;
     }
 
-    .break-tag {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
-      font-weight: 600;
-    }
-
-
     .patient-label {
-      color: #cbd5e1;
+      color: #f1f5f9 !important;
       font-weight: 600;
     }
+
 
     .staff-label {
-      color: #38bdf8;
-      font-weight: 600;
+      color: #38bdf8 !important;
+      font-weight: 700;
     }
 
     .empty-col {
-      color: #64748b;
+      color: #94a3b8 !important;
       font-style: italic;
     }
 
     .btn-back {
       display: inline-block;
       margin-top: 18px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       background-color: #0f33ff;
-
-      color: #fff;
+      color: #ffffff !important;
       text-decoration: none;
       font-weight: 700;
-      border-radius: 4px;
+      border-radius: 6px;
       text-transform: uppercase;
       font-size: 0.8rem;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-back:hover {
+      background-color: #0a25c9;
     }
 
     .mobile-hint {
+
       display: none;
-      font-size: 0.72rem;
-      color: #94a3b8;
+      font-size: 0.75rem;
+      color: #475569;
       margin-bottom: 6px;
       text-align: right;
     }
 
     @media (max-width: 640px) {
-      .results-wrapper { padding: 10px 8px; }
-      .metrics-summary { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .mobile-hint { display: block; }
+      .metrics-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
 
-      .btn-back { width: 100%; text-align: center; box-sizing: border-box; }
+      .mobile-hint {
+        display: block;
+      }
+
+      .btn-back {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+      }
     }
   </style>
 </head>
-
 <body>
-  <div class="perspective effect-rotate-left">
-    <div class="container">
-      <div class="outer-nav--return"></div>
-      <div id="viewport" class="l-viewport">
-        <div class="l-wrapper">
-          <header class="header">
-            <a class="header--logo" href="index.html">
-              <img src="assets/img/logo.png" alt="Global">
-              <p>NSA</p>
-            </a>
-            <div class="header--nav-toggle"><span></span></div>
-          </header>
+  <div id="resultsContent" class="app-shell">
+    <!-- Top Navigation Bar (Matches index.html) -->
+    <header class="topbar">
+      <a class="brand" href="index.html">
 
-          <ul class="l-main-content main-content">
-            <li class="l-section section section--is-active">
-              <div class="results-wrapper" id="resultsContent">
-                <div class="header-bar">
-                  <h2 style="margin: 0; color: #fff; text-transform: uppercase; font-size: 1.3rem;">Shift Allocation Table</h2>
-                  <span id="shiftBadge" class="shift-tag">Morning Shift</span>
-                </div>
-
-                <!-- Metrics Overview -->
-                <div class="metrics-summary">
-                  <div class="metric-card">
-                    <span>Staff Available</span>
-                    <strong id="mStaff">0</strong>
-                  </div>
-                  <div class="metric-card">
-                    <span>Total Patients</span>
-                    <strong id="mBeds">0</strong>
-                  </div>
-                  <div class="metric-card">
-                    <span>Intermittent Beds</span>
-                    <strong id="mInter">0</strong>
-                  </div>
-                  <div class="metric-card">
-                    <span>WES High Dep</span>
-                    <strong id="mWes">0</strong>
-                  </div>
-                </div>
-
-                <div class="mobile-hint">Swipe left / right to view all categories &rarr;</div>
-
-                <!-- Matrix Table with Breaks Column -->
-                <div class="table-container">
-                  <table class="matrix-table">
-                    <thead>
-                      <tr>
-                        <th style="padding-left: 12px;">Time Slot</th>
-                        <th>Intermittent Gen</th>
-                        <th>Intermittent X2</th>
-                        <th>Intermittent X4</th>
-                        <th>Intermittent X6</th>
-                        <th>WES X1</th>
-                        <th>WES X2</th>
-                        <th>WES X4</th>
-                      </tr>
-                    </thead>
-                    <tbody id="matrixTableBody">
-
-                      <!-- Rendered by script -->
-                    </tbody>
-                  </table>
-                </div>
-                <a href="index.html" class="btn-back">Change Shift / Reallocate</a>
-              </div>
-            </li>
-          </ul>
+        <img src="assets/img/logo.png" alt="NSA Logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-title">NSA</span>
+          <span class="brand-sub">Shift &amp; Ward Allocation</span>
         </div>
+      </a>
+
+      <div class="result-topbar-right">
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="index.html#overview" class="nav-link">Overview</a>
+          <a href="index.html#allocator" class="nav-link">Allocate Staff</a>
+          <a href="result.html" class="nav-pill is-current">View Results</a>
+        </nav>
       </div>
-    </div>
+    </header>
+
+    <main id="top" class="main-container">
+      <div class="results-wrapper">
+        <div class="header-bar">
+          <h2>Shift Allocation Table</h2>
+          <span id="shiftBadge" class="shift-tag">Morning Shift (7:00 AM – 7:00 PM)</span>
+        </div>
+
+        <!-- Metrics Overview -->
+
+        <div class="metrics-summary">
+          <div class="metric-card">
+            <span>Staff Available</span>
+            <strong id="mStaff">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Total Patients</span>
+            <strong id="mBeds">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Intermittent Beds</span>
+            <strong id="mInter">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>WES High Dep</span>
+            <strong id="mWes">0</strong>
+          </div>
+        </div>
+
+        <div class="mobile-hint">Swipe left / right to view all categories &rarr;</div>
+
+        <!-- Matrix Table -->
+        <div class="table-container">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="padding-left: 12px;">Time Slot</th>
+                <th>Intermittent Gen</th>
+                <th>Intermittent X2</th>
+
+                <th>Intermittent X4</th>
+                <th>Intermittent X6</th>
+                <th>WES X1</th>
+                <th>WES X2</th>
+                <th>WES X4</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody">
+              <!-- Rendered by script -->
+            </tbody>
+          </table>
+        </div>
+
+        <a href="index.html#allocator" class="btn-back">Change Shift / Reallocate</a>
+      </div>
+    </main>
   </div>
 
-  <script> document.addEventListener("DOMContentLoaded", async function () {
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
       const stored = localStorage.getItem("allocationData");
       if (!stored) {
         window.location.href = "index.html";
@@ -283,6 +328,7 @@
 
       const inputData = JSON.parse(stored);
       const isMorning = (inputData.shift === "morning");
+
       const totalStaff = inputData.staff || 1;
       const totalBeds = inputData.beds || 0;
       const b = inputData.breakdown || {};
@@ -296,14 +342,12 @@
       document.getElementById("mInter").textContent = (b.gen || 0) + (b.x2 || 0) + (b.x4 || 0) + (b.x6 || 0);
       document.getElementById("mWes").textContent = (b.wesx1 || 0) + (b.wesx2 || 0) + (b.wesx4 || 0);
 
-
       const tbody = document.getElementById("matrixTableBody");
       tbody.innerHTML = "";
 
       function renderSchedule(scheduleRows) {
         scheduleRows.forEach(row => {
           const tr = document.createElement("tr");
-
           tr.innerHTML = `
             <td class="time-slot">${row.time_slot}</td>
             <td>${row.gen}</td>
@@ -333,19 +377,12 @@
             renderSchedule(rows);
           }
         } else {
-          tbody.innerHTML = `<tr><td colspan="9" class="empty-col">Failed to load schedule from server.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="empty-col">Failed to load schedule from server.</td></tr>`;
         }
       } catch (err) {
-        console.error("Error fetching schedule from backend:", err);
-        tbody.innerHTML = `<tr><td colspan="9" class="empty-col">Backend offline. Start app.py and refresh.</td></tr>`;
-      }
 
-      // Touch scroll isolation
-      const wrapper = document.getElementById("resultsContent");
-      if (wrapper) {
-        wrapper.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: false });
-        wrapper.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
-        wrapper.addEventListener("touchmove", function (e) { e.stopPropagation(); }, { passive: false });
+        console.error("Error fetching schedule from backend:", err);
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-col">Backend offline. Start app.py and refresh.</td></tr>`;
       }
     });
   </script>

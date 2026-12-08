@@ -1,187 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Scheduling Apps</title>
+  <title>NSA — Nurse Scheduling Application</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="description" content="HTML5 website template">
-  <meta name="keywords" content="global, template, html, sass, jquery">
+  <meta name="description" content="Nurse Scheduling & Shift Allocation Application">
   <meta name="author" content="Joseph Bethel">
   <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/styling.css">
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <img src="assets/img/logo.png" alt="NSA Logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="brand-title">NSA</span>
+          <span class="brand-sub">Shift &amp; Ward Allocation</span>
+        </div>
+      </a>
 
-<!-- notification for small viewports and landscape oriented smartphones -->
-<div class="device-notification">
-  <a class="device-notification--logo" href="#0">
-    <img src="assets/img/logo.png" alt="Global">
-    <p>NSA</p>
-  </a>
-  <p class="device-notification--message">We dedicate the available staffs to care for our patients</p>
-</div>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#allocator" class="nav-link">Allocate Staff</a>
+        <a href="result.html" class="nav-pill">View Results</a>
+      </nav>
+    </header>
 
-<div class="perspective effect-rotate-left">
-  <div class="container"><div class="outer-nav--return"></div>
-    <div id="viewport" class="l-viewport">
-      <div class="l-wrapper">
-        <header class="header">
-          <a class="header--logo" href="#0">
-            <img src="assets/img/logo.png" alt="Global">
-            <p>NSA</p>
-          </a>
-          <div class="header--nav-toggle">
-            <span></span>
+    <main id="top" class="main-container">
+      <!-- Hero Section -->
+      <section id="overview" class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow">Clinical Staffing Planner</span>
+          <h1>Nurse Scheduling Application</h1>
+          <p class="hero-lead">
+            Match available nursing staff to ward and high-dependency beds in seconds, with balanced coverage across morning and evening shifts.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#staffCount" class="btn-primary js-focus-target">Start Allocation</a>
+            <a href="result.html" class="btn-secondary">Latest Schedule</a>
           </div>
-        </header>
-        
-        <ul class="l-main-content main-content">
-          <li class="l-section section section--is-active">
-            <div class="intro">
-              <div class="intro--banner">
-                <h1>Nurse<br>Scheduling<br>Application</h1>
-                
-                  
-                </button>
-                <img src="./assets/img/unlash.png" alt="Welcome">
+        </div>
+
+        <div class="hero-media">
+          <img src="./assets/img/unlash.png" alt="Nurse caring for a patient">
+        </div>
+      </section>
+
+      <!-- Workflow Cards -->
+      <section class="workflow-grid" aria-label="Scheduling workflow">
+        <a href="#staffCount" class="workflow-card js-focus-target">
+          <span class="step-badge">01</span>
+          <h3>Available Staffs</h3>
+          <p>Enter the total number of nurses on duty for the selected shift.</p>
+        </a>
+
+        <a href="#genCount" class="workflow-card js-focus-target">
+          <span class="step-badge">02</span>
+          <h3>Available Beds</h3>
+          <p>Record ward intermittent beds and WES high-dependency patient ratios.</p>
+        </a>
+
+        <a href="result.html" class="workflow-card">
+          <span class="step-badge">03</span>
+          <h3>Result</h3>
+          <p>Generate and review the recommended nurse-to-patient allocation.</p>
+        </a>
+      </section>
+
+      <!-- Allocation Form Card -->
+      <section id="allocator" class="allocator-card">
+
+        <div class="allocator-header">
+          <div>
+            <h2>Shift &amp; Ward Inputs</h2>
+            <p>Fill in patient counts by acuity level and available nurses, then run allocation.</p>
+          </div>
+        </div>
+
+        <form id="form" class="allocation-form" onsubmit="return false;">
+          <!-- Shift Selector -->
+          <div class="shift-bar">
+            <label for="shiftSelect">Select Shift</label>
+            <select id="shiftSelect">
+              <option value="morning">Morning Shift (7:00 AM – 7:00 PM)</option>
+              <option value="evening">Evening Shift (7:00 PM – 7:00 AM)</option>
+            </select>
+          </div>
+
+          <!-- Two-Column Input Grid -->
+          <div class="form-grid">
+            <!-- Left Column: Ward & Intermittent -->
+            <div class="form-panel">
+              <div class="panel-heading">
+                <h3>Ward &amp; Intermittent</h3>
+                <span class="panel-tag">General Care</span>
               </div>
-              <div class="intro--options">
-                <a>
-                  <h3>AVAILABLE STAFFS</h3>
-                  <p>Input the staffs available</p>
-                </a>
-                <a>
-                  <h3>AVAILABLE BEDS</h3>
-                  <p>Input the patients</p>
 
-                </a>
-                <a>
-                  <h3>RESULT</h3>
-                  <p>Allocate the available staffs to patients</p>
-                </a>
+              <div class="field-group">
+                <label for="genCount">Intermittent General</label>
+                <input id="genCount" class="formtext" type="number" min="0" placeholder="0">
               </div>
-            </div>
-          </li>
-          
-          <li class="l-section section">
-            <div class="about">
-              <div class="about--banner">
-                <div id="form">
-                  <form class="compact-form">
-                      <!--Shift option-->
-                    <div style="width:100%; margin-bottom: 18px;">
-                      <label style="display:block; font-size:0.85rem; font-weight: 700; color: #100f0f; margin: 6px; letter-spacing: 0.5;">SELECT SHIFT</label>
-                      <select id="shiftSelect" style="width:100%; padding: 10px 12px; background:rgba(255,255,255,0,08); color:#120e0e; border:1px solid rgba(255,255,255,0,2); border-radius: 4px; font-size: 0.95; outline: none; cursor: pointer;">
-                        <option value="morning" style="background: #111; color: #fff;">Morning Shift (7:00 AM - 7:00 PM)</option>
-                        <option value="evening" style="background: #111; color: #fff;">Evening Shift (7:00 PM - 7:00 AM)</option>
-                      </select>
-                    </div>
 
-                    <!-- Left Column: 4 items -->
-                    <div class="form-col">
-                      <h4>Ward & Intermittent</h4>
-                      <label>Intermittent General</label>
-                      <input id="genCount" class="formtext" type="number" placeholder="0">
+              <div class="field-group">
+                <label for="x2Count">Intermittent X2</label>
+                <input id="x2Count" class="formtext" type="number" min="0" placeholder="0">
+              </div>
 
-                      <label>Intermittent X2</label>
-                      <input id="x2Count" class="formtext" type="number" placeholder="0">
+              <div class="field-group">
+                <label for="x4Count">Intermittent X4</label>
+                <input id="x4Count" class="formtext" type="number" min="0" placeholder="0">
+              </div>
 
-                      <label>Intermittent X4</label>
-                      <input id="x4Count" class="formtext" type="number" placeholder="0">
-                      
-                      <label>Intermittent X6</label>
-                      <input id="x6Count" class="formtext" type="number" placeholder="0">
-                    </div>
-
-                    <!-- Right Column: 4 items +< button -->
-                    <div class="form-col">
-                      <h4>WES (High Dependency) & Staffs</h4>
-                      <label>WES X1 (1:1)</label>
-                      <input id="wesx1" class="formtext" type="number" placeholder="0">
-
-                      <label>WES X2 (2:1)</label>
-                      <input id="wesx2" class="formtext" type="number" placeholder="0">
-
-                      <label>WES X3 (3:1)</label>
-                      <input id="wesx4" class="formtext" type="number" placeholder="0">
-
-                      <label>Number Of Staffs</label>
-                      <input id="staffCount" class="formtext" type="number" placeholder="0">
-                    </div>
-                    <button id="runBtn" class="formbtn" type="button">RUN ALLOCATION</button>
-                </form>
-                </div>
+              <div class="field-group">
+                <label for="x6Count">Intermittent X6</label>
+                <input id="x6Count" class="formtext" type="number" min="0" placeholder="0">
               </div>
             </div>
-          </li>
-        </ul>
-      </div>
-    </div>
+
+            <!-- Right Column: WES & Staffs -->
+            <div class="form-panel">
+              <div class="panel-heading">
+                <h3>WES (High Dependency) &amp; Staffs</h3>
+                <span class="panel-tag">Acuity Ratios</span>
+
+              </div>
+
+              <div class="field-group">
+                <label for="wesx1">WES X1 (1:1)</label>
+                <input id="wesx1" class="formtext" type="number" min="0" placeholder="0">
+              </div>
+
+              <div class="field-group">
+                <label for="wesx2">WES X2 (2:1)</label>
+                <input id="wesx2" class="formtext" type="number" min="0" placeholder="0">
+              </div>
+
+              <div class="field-group">
+                <label for="wesx4">WES X3 (3:1)</label>
+                <input id="wesx4" class="formtext" type="number" min="0" placeholder="0">
+              </div>
+
+              <div class="field-group field-highlight">
+                <label for="staffCount">Number Of Staffs</label>
+                <input id="staffCount" class="formtext" type="number" min="0" placeholder="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="runBtn" class="formbtn" 
+
+type="button">Run Allocation</button>
+          </div>
+        </form>
+      </section>
+    </main>
   </div>
-  <ul class="outer-nav">
-    <li class="is-active">Home</li>
-    <li>Work</li>
-  </ul>
-</div>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-<script>window.jQuery || document.write('<script src="assets/js/vendor/jquery-2.2.4.min.js"><\/script>')</script>
-<script src="assets/js/functions-min.js"></script>
-<script>
-  // Shield the form from the template's scroll/swipe hijacking
-  const myForm = document.getElementById("form");
-  if (myForm) {
-    myForm.addEventListener("wheel", function (e) {
-      e.stopPropagation();
-
-    }, { passive: false });
-
-    myForm.addEventListener("touchstart", function (e) {
-      e.stopPropagation();
-    }, { passive: true });
-
-    myForm.addEventListener("touchmove", function (e) {
-      e.stopPropagation();
-    }, { passive: false });
-  }
-
-  // Handle allocation submission and transition to result.html
-  const runBtn = document.getElementById("runBtn");
-  if (runBtn) {
-    runBtn.addEventListener("click", function () {
-      const staff = parseInt(document.getElementById("staffCount")?.value, 10) || 0;
-      const gen = parseInt(document.getElementById("genCount")?.value, 10) || 0;
-      const x2 = parseInt(document.getElementById("x2Count")?.value, 10) || 0;
-      const x4 = parseInt(document.getElementById("x4Count")?.value, 10) || 0;
-      const x6 = parseInt(document.getElementById("x6Count")?.value, 10) || 0;
-      const wesx1 = parseInt(document.getElementById("wesx1")?.value, 10) || 0;
-      const wesx2 = parseInt(document.getElementById("wesx2")?.value, 10) || 0;
-      const wesx4 = parseInt(document.getElementById("wesx4")?.value, 10) || 0;
-      const shift = document.getElementById("shiftSelect")?.value || "Morning";
-
-      if (staff <= 0) {
-        alert("Please enter a valid number of staff available.");
-        return;
-      }
-
-      const totalBeds = gen + x2 + x4 + x6 + wesx1 + wesx2 + wesx4;
-
-      const allocationPayload = {
-        staff: staff,
-        shift: shift,
-        beds: totalBeds,
-        breakdown: { gen, x2, x4, x6, wesx1, wesx2, wesx4 }
-      };
-
-      // Store form data temporarily in the browser
-      localStorage.setItem("allocationData", JSON.stringify(allocationPayload));
-
-      // Navigate to the result page
-      window.location.href = "result.html";
+  <script>
+    // Smooth scroll + focus when clicking workflow cards or CTA buttons
+    document.querySelectorAll(".js-focus-target").forEach((trigger) => {
+      trigger.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href")?.replace("#", "");
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => targetEl.focus(), 300);
+        }
+      });
     });
-  }
-</script>
 
+    // Handle allocation submission and transition to result.html
+    const runBtn = document.getElementById("runBtn");
+    if (runBtn) {
+      runBtn.addEventListener("click", function () {
+
+        const staff = parseInt(document.getElementById("staffCount")?.value, 10) || 0;
+        const gen = parseInt(document.getElementById("genCount")?.value, 10) || 0;
+        const x2 = parseInt(document.getElementById("x2Count")?.value, 10) || 0;
+        const x4 = parseInt(document.getElementById("x4Count")?.value, 10) || 0;
+        const x6 = parseInt(document.getElementById("x6Count")?.value, 10) || 0;
+        const wesx1 = parseInt(document.getElementById("wesx1")?.value, 10) || 0;
+        const wesx2 = parseInt(document.getElementById("wesx2")?.value, 10) || 0;
+        const wesx4 = parseInt(document.getElementById("wesx4")?.value, 10) || 0;
+        const shift = document.getElementById("shiftSelect")?.value || "Morning";
+
+        if (staff <= 0) {
+          alert("Please enter a valid number of staff available.");
+          document.getElementById("staffCount")?.focus();
+          return;
+        }
+
+        const totalBeds = gen + x2 + x4 + x6 + wesx1 + wesx2 + wesx4;
+        const allocationPayload = {
+          staff: staff,
+          shift: shift,
+          beds: totalBeds,
+          breakdown: { gen, x2, x4, x6, wesx1, wesx2, wesx4 }
+        };
+
+        localStorage.setItem("allocationData", JSON.stringify(allocationPayload));
+        window.location.href = "result.html";
+      });
+    }
+  </script>
 </body>
 </html>
